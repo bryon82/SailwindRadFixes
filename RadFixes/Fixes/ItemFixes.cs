@@ -95,31 +95,6 @@ namespace RadFixes
             }
         }
 
-        // fix for items not floating
-        [HarmonyPatch(typeof(ItemRigidbody), "ToggleCollider")]
-        private class ItemRigidbodyPatches
-        {
-            public static bool Prefix(bool state, SimpleFloatingObject ___floater, BoxCollider ___boxCol, MeshCollider ___meshCol, CapsuleCollider ___capsuleCol)
-            {
-                if (!enableSinkingItemsFix.Value)
-                    return true;
-
-                if (___floater)
-                    ___floater.enabled = state;
-
-                if (___boxCol)
-                    ___boxCol.enabled = state;
-
-                if (___meshCol)
-                    ___meshCol.enabled = state;
-
-                if (___capsuleCol)
-                    ___capsuleCol.enabled = state;
-
-                return false;
-            }
-        }
-
         // fix for tea boxes and tabacco crates rotated wierdly when in inventory
         [HarmonyPatch(typeof(ShipItem), "Awake")]
         private class ShipItemRotationPatches
@@ -134,6 +109,15 @@ namespace RadFixes
                     __instance.inventoryRotation = 180;
                     __instance.inventoryRotationX = 270;
                 }
+            }
+        }
+
+        [HarmonyPatch(typeof(PrefabsDirectory), "PopulateShipItems")]
+        internal class PrefabDirectoryPatches
+        {
+            public static void Postfix(PrefabsDirectory __instance)
+            {
+                __instance.directory[131].GetComponent<ShipItemCrate>().firewoodAmount = 2;
             }
         }
     }

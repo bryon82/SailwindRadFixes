@@ -13,7 +13,7 @@ namespace RadFixes
     {
         public const string PLUGIN_GUID = "com.raddude.radfixes";
         public const string PLUGIN_NAME = "RadFixes";
-        public const string PLUGIN_VERSION = "1.3.4";
+        public const string PLUGIN_VERSION = "1.3.5";
 
         public const string RADREFINEMENTS_GUID = "com.raddude.radrefinements";
         public const string CARGOCONTROLLER_GUID = "com.jakeinaboat.cargocontroller";

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.3.5] - 2026-08-07
+
+### Fixed
+- Candle boxes now give firewood when chopped with a hatchet.
+
+### Removed
+- Item not floating fix as it was fixed in the 0.41 update.
+
 ## [v1.3.4] - 2026-08-07
 
 ### Fixed
