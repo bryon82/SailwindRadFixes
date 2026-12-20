@@ -117,7 +117,8 @@ namespace RadFixes
         {
             public static void Postfix(PrefabsDirectory __instance)
             {
-                __instance.directory[131].GetComponent<ShipItemCrate>().firewoodAmount = 2;
+                // salt barrel firewood fix
+                __instance.directory[385].GetComponent<ShipItem>().firewoodAmount = 2;
             }
         }
     }

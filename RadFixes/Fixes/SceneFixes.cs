@@ -25,8 +25,8 @@ namespace RadFixes
         private static void GoldRockCity()
         {
             var islandScenery = GameObject.Find("island 1 A (gold rock) scenery");
-            SetShopkeeper(islandScenery, "shop (3)", "shopkeeper (5)");
-            SetShopkeeper(islandScenery, "shop (7)", "shopkeeper (9)");
+            SetShopkeeper(islandScenery, "shop (6)", "shopkeeper (5)");
+            SetShopkeeper(islandScenery, "shop (9)", "shopkeeper (10)");
         }
 
         private static void SetShopkeeper(GameObject islandScenery, string shopName, string shopkeeperName)
@@ -34,9 +34,10 @@ namespace RadFixes
             var shop = islandScenery?.GetComponentsInChildren<ShopArea>().FirstOrDefault(k => k.name == shopName);
             var keeper = islandScenery?.GetComponentsInChildren<Shopkeeper>().FirstOrDefault(k => k.name == shopkeeperName);
 
-            if (shop == null || keeper == null) return;
+            if (shop == null || keeper == null)
+                return;
 
-            if (shop.GetShopkeeper() == keeper && keeper.GetPrivateField<ShopArea>("shop") == shop)
+            if (keeper.HasShop() && shop.GetShopkeeper() == keeper)
             {
                 LogWarning($"Gold Rock City shop fix not needed for {shopkeeperName} - {shopName}");
                 return;
@@ -75,6 +76,12 @@ namespace RadFixes
             if (shopkeeper == null)
                 return;
 
+            if (shopkeeper.HasShop())
+            {
+                LogWarning("Happy Bay shop fix not needed");
+                return;
+            }
+
             var npcShedule = islandScenery.gameObject.AddComponent<RF_NPCSchedule>();
             npcShedule.SetPrivateField("_keeper", shopkeeper);
 
@@ -95,7 +102,7 @@ namespace RadFixes
             foreach (var shopkeeper in shopkeepers)
             {
                 keeper = shopkeeper;
-                if (shopkeeper.GetPrivateField<ShopArea>("shop") == null)
+                if (!shopkeeper.HasShop())
                 {
                     shopkeeper.name = "shopkeeper (3)";
                     break;
@@ -104,7 +111,8 @@ namespace RadFixes
 
             var shop = islandScenery?.GetComponentsInChildren<ShopArea>().FirstOrDefault(k => k.name == "shop area (2)");
 
-            if (shop == null || keeper == null) return;
+            if (shop == null || keeper == null)
+                return;
 
             if (shop.GetShopkeeper() == keeper && keeper.GetPrivateField<ShopArea>("shop") == shop)
             {
