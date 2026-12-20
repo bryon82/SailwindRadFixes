@@ -23,7 +23,7 @@ Fixes for various bugs in the game.
 * CargoController mod affecting the gui.
 * Tea boxes and tobacco crates not rotated in inventory properly so you can see the label.
 * Damage to the boat when exiting shipyards.
-* Candle box do not produce firewood when chopped.
+* Salt barrels do not produce firewood when chopped.
 
 ## Configurable
 

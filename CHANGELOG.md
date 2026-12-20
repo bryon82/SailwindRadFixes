@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.3.6] - 2026-08-07
+
+### Updated
+- Shopkeeper and shop area numbers for GRC shopkeeper fixes.
+
+### Fixed
+- Salt Barrels now give firewood when chopped with a hatchet.
+
+### Removed
+- Candle boxes firewood fix as it was fixed in the 1.0 update.
+
 ## [v1.3.5] - 2026-08-07
 
 ### Fixed
